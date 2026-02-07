@@ -1,0 +1,12 @@
+shader "standard_pbr" {
+  model = "metallic_roughness"
+  inputs {
+    baseColor = vec3(0.8, 0.8, 0.8)
+    metallic = 0.0
+    roughness = 0.5
+    normalMap = texture("normal.png")
+    emission = vec3(0.0, 0.0, 0.0)
+    alpha = 1.0
+    ior = 1.45
+  }
+}

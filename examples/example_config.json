@@ -1,0 +1,18 @@
+{
+  "device": "GPU",
+  "gpu_backend": "CUDA",
+  "resolution_x": 1920,
+  "resolution_y": 1080,
+  "resolution_percentage": 100,
+  "samples_per_pixel": 512,
+  "max_bounces": 8,
+  "min_bounces": 0,
+  "enable_motion_blur": true,
+  "motion_blur_shutter": 0.5,
+  "enable_denoise": true,
+  "denoiser_strength": 0.75,
+  "enable_background_light_pass": true,
+  "output_format": "MP4",
+  "mp4_frame_rate": 30,
+  "color_management": "Filmic"
+}
