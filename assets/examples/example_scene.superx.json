@@ -1,0 +1,267 @@
+{
+  "name": "SuperX Example Scene",
+  "camera": {
+    "transform": {
+      "location": [
+        0.0,
+        1.2,
+        4.5
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fov_degrees": 60.0
+  },
+  "timeline": {
+    "start_frame": 1,
+    "end_frame": 240,
+    "fps": 24,
+    "shots": [
+      {
+        "name": "Opening",
+        "frame_start": 1,
+        "frame_end": 72,
+        "camera_transform": {
+          "location": [
+            0.0,
+            1.5,
+            6.0
+          ],
+          "rotation_euler": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ]
+  },
+  "objects": [
+    {
+      "name": "cube",
+      "vertices": [
+        [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          1.0
+        ],
+        [
+          1.0,
+          -1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "indices": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          6,
+          7
+        ]
+      ],
+      "transform": {
+        "location": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "rotation_euler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "material": {
+        "name": "cube_material",
+        "albedo": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "texture_path": null
+      }
+    }
+  ],
+  "animations": [
+    {
+      "object_name": "cube",
+      "keyframes": [
+        {
+          "frame": 1,
+          "transform": {
+            "location": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "frame": 90,
+          "transform": {
+            "location": [
+              2.0,
+              0.5,
+              0.0
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "point_lights": [
+    {
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 8.0,
+      "position": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    }
+  ],
+  "spot_lights": [
+    {
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 12.0,
+      "position": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "angle_degrees": 35.0
+    }
+  ],
+  "sun_lights": [
+    {
+      "color": [
+        1.0,
+        0.98,
+        0.92
+      ],
+      "intensity": 2.0,
+      "direction": [
+        -0.5,
+        -1.0,
+        -0.25
+      ]
+    }
+  ],
+  "area_lights": [
+    {
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 15.0,
+      "position": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        0.1
+      ]
+    }
+  ]
+}

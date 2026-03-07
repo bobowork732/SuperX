@@ -1,0 +1,14 @@
+{
+  "name": "SuperX Dark Blue Rounded",
+  "palette": {
+    "background": "#0b1630",
+    "panel": "#122448",
+    "accent": "#2d6cdf",
+    "text": "#e3ecff"
+  },
+  "roundness": {
+    "button_radius": 14,
+    "panel_radius": 18,
+    "input_radius": 12
+  }
+}
