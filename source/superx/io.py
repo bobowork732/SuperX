@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlparse
 import re
 
 from .core import Material, MeshObject, Scene, Transform
@@ -113,8 +114,20 @@ class AssetLoader:
 class TBASBridge:
     endpoint: str = "ws://localhost:7100/live"
 
+    def connect_local(self, strict_local: bool = True) -> str:
+        """Validate and establish a local-only TBAS connection descriptor."""
+        parsed = urlparse(self.endpoint)
+        host = parsed.hostname or ""
+
+        if strict_local and host not in {"localhost", "127.0.0.1", "::1"}:
+            raise ValueError(
+                f"TBAS local connection requires localhost/loopback endpoint, got: {self.endpoint}"
+            )
+
+        return f"Connected SuperX local live link to TBAS at {self.endpoint}"
+
     def connect_live(self) -> str:
-        return f"Connected SuperX live link to TBAS at {self.endpoint}"
+        return self.connect_local(strict_local=True)
 
     def push_scene(self, scene: Scene) -> str:
         return f"Pushed scene '{scene.name}' ({len(scene.objects)} objects) to TBAS"

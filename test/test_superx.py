@@ -182,6 +182,16 @@ def test_fbx_loader_errors_and_mock_parser(tmp_path: Path):
     assert clip["frame_count"] == 77
     assert clip["parser"] == "mock-text"
 
+
+
+def test_tbas_local_connection_rules():
+    local = TBASBridge(endpoint="ws://localhost:7100/live")
+    assert "local live link" in local.connect_local()
+
+    remote = TBASBridge(endpoint="ws://example.com:7100/live")
+    with pytest.raises(ValueError):
+        remote.connect_local()
+
 def test_renderer_fbx_and_tbas_bridge(tmp_path: Path):
     scene = Scene(name="render")
     scene.sun_lights.append(SunLight(intensity=3.0))

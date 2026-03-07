@@ -67,7 +67,7 @@ def main() -> None:
     _loaded = Scene.load(output_path)
 
     link = TBASBridge()
-    print(link.connect_live())
+    print(link.connect_local())
     print(link.push_scene(scene))
     print(f"Scene saved to {output_path}")
 
