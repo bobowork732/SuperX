@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Audio icon">
+  <rect width="64" height="64" rx="12" fill="#1f2937"/>
+  <path d="M14 38V26h10l12-10v32L24 38H14z" fill="#f9fafb"/>
+  <path d="M43 24c4 3 6 7 6 12s-2 9-6 12" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 29c2 2 3 4 3 7s-1 5-3 7" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+</svg>
