@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$zipPath = Join-Path $root "SuperX-v0.2-addon.zip"
+$zipPath = Join-Path $root "SuperX-v0.3-addon.zip"
 if (Test-Path $zipPath) {
     Remove-Item $zipPath
 }

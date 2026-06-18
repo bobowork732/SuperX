@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(SuperX VERSION 0.2.0 LANGUAGES C CXX)
+project(SuperX VERSION 0.3.0 LANGUAGES C CXX)
 
 option(SUPERX_ENABLE_CUDA "Build the SuperX CUDA backend" OFF)
 
@@ -23,7 +23,7 @@ target_include_directories(superx_native
         native/shaders
 )
 
-target_compile_definitions(superx_native PRIVATE SUPERX_VERSION=\"0.2.0\")
+target_compile_definitions(superx_native PRIVATE SUPERX_VERSION=\"0.3.0\")
 
 if(WIN32)
     target_compile_definitions(superx_native PRIVATE SUPERX_BUILD_DLL=1 NOMINMAX=1)

@@ -1,12 +1,13 @@
 bl_info = {
-    "name": "SuperX v0.2",
+    "name": "SuperX v0.3",
     "author": "trd bobo",
-    "version": (0, 2, 0),
+    "version": (0, 3, 0),
     "blender": (5, 1, 0),
     "location": "Render Properties > Render Engine > SuperX",
-    "description": "SuperX custom path tracing render engine",
+    "description": "SuperX progressive custom path tracing render engine",
     "category": "Render",
 }
+
 
 def register():
     from . import engine, material_convert, properties, ui

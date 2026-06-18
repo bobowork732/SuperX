@@ -1,52 +1,62 @@
-# SuperX v0.2
+# SuperX v0.3
 
-SuperX is a personal Blender render engine owned by **trd bobo**. Version 0.2 is an installable Blender add-on with a native C/C++ renderer interface and a built-in Python CPU fallback renderer so the engine remains usable while the Windows/CUDA toolchain is being configured.
+SuperX is a personal Blender render engine owned by **trd bobo**. Version 0.3 upgrades the v0.2 add-on into a progressive path-tracing prototype with richer material controls, built-in denoising, motion blur settings, viewport hooks, a native progressive C ABI, and a cleaner CPU/CUDA backend split.
 
-## What Works in v0.2
+## What Works in v0.3
 
 - Registers `SuperX` as a Blender render engine.
-- Uses Blender resolution, frame range, output paths, PNG/MP4 encoding, and color management.
-- Renders still images and animation frames through Blender's render pipeline.
-- Exposes SuperX settings for device, samples, max bounces, and seed.
-- Exports real evaluated mesh triangles, UVs, normals, cameras, lights, image textures, and materials.
-- Supports sun, point, spot, and area lights.
-- Converts a practical Principled BSDF subset from Cycles materials.
-- Fixes framebuffer orientation before writing to Blender.
-- Includes native C ABI, C++ renderer sources, C++ shader folder, and CUDA backend stub.
+- Preserves v0.2 while shipping as a separate `SuperX-v0.3` project.
+- Uses Blender resolution, camera, frame range, PNG/MP4 output, color management, and audio muxing.
+- Exposes grouped render settings for device, samples, denoise, viewport, camera, motion blur, and status.
+- Shows progressive sample status while rendering.
+- Supports anti-aliased sampling through jittered sampling and pixel filter width.
+- Exports evaluated meshes, UVs, normals, lights, textures, camera data, motion transforms, and SuperX/Cycles material settings.
+- Supports sun, point, spot, and area lights with SuperX sample/softness/visibility settings.
+- Supports base textures, normal maps, roughness, metallic, transparent alpha, glass/transmission, IOR, glow/emission, and approximate subsurface scattering.
+- Adds a built-in edge-aware denoiser for final and preview renders.
+- Adds a progressive native ABI and a CPU native renderer that can be rebuilt into `superx_native.dll`.
+- Keeps CUDA as a first-class backend target. If CUDA Toolkit is unavailable, CUDA requests fall back to native CPU/Python CPU with clear status.
 
 ## Current Toolchain Note
 
-This machine has an NVIDIA RTX 3060 and a CUDA-capable driver, but `cmake`, `cl`, and `nvcc` were not on PATH during implementation. The add-on therefore falls back to the Python CPU renderer until `superx_native.dll` is built.
+This machine has an NVIDIA RTX GPU driver path available, but `cmake`, `cl`, and `nvcc` were not on PATH during implementation. A CPU native DLL can be built with the available MinGW `g++`; full CUDA builds still require CUDA Toolkit plus a supported compiler.
 
 ## Install in Blender
 
-1. Open Blender 5.1.
+1. Open Blender 5.1 or newer.
 2. Go to `Edit > Preferences > Add-ons`.
-3. Use `Install...` and select the `superx_blender` folder or a zip containing it.
-4. Enable `SuperX v0.2`.
+3. Use `Install...` and select `SuperX-v0.3-addon.zip`.
+4. Enable `SuperX v0.3`.
 5. In Render Properties, set Render Engine to `SuperX`.
-
-For local development, you can also copy or symlink `superx_blender` into Blender's add-ons folder.
 
 ## Build Native Renderer
 
-Install Visual Studio Build Tools, CMake, and CUDA Toolkit first. Then:
+Preferred Windows build after installing Visual Studio Build Tools, CMake, and CUDA Toolkit:
 
 ```powershell
 cmake -S . -B build -DSUPERX_ENABLE_CUDA=ON
 cmake --build build --config Release
 ```
 
-Copy the resulting `superx_native.dll` next to `superx_blender/native_bridge.py`, or set `SUPERX_NATIVE_DLL` to the full DLL path before starting Blender.
+CPU-only development build with MinGW:
+
+```powershell
+g++ -std=c++17 -DSUPERX_BUILD_DLL=1 -shared -static -static-libstdc++ -static-libgcc `
+  -Inative/src -Inative/shaders `
+  native/src/superx_c_api.cc native/src/superx_context.cc native/src/superx_scene.cc `
+  native/src/superx_cpu_renderer.cc native/src/superx_bvh.cc `
+  native/shaders/superx_bsdf.cc native/shaders/superx_lights.cc `
+  -o superx_blender/superx_native.dll
+```
 
 ## Project Layout
 
-- `superx_blender/` - Blender add-on, UI, exporter, material conversion, Python fallback renderer.
-- `native/src/` - C ABI, scene parsing, renderer core, BVH, CPU device.
-- `native/shaders/` - SuperX compiled shader/material/light modules as `.cc` and `.hh`.
-- `native/cuda/` - CUDA backend entry points.
-- `tests/` - Python unit tests and Blender smoke-test scripts.
+- `superx_blender/` - Blender add-on, UI, exporter, material conversion, denoiser, viewport/progressive bridge.
+- `native/src/` - C ABI, scene parsing, backend abstraction, CPU renderer, BVH.
+- `native/shaders/` - SuperX shader/material/light modules as `.cc` and `.hh`.
+- `native/cuda/` - CUDA backend target and fallback bridge.
+- `tests/` - Python, native, and Blender smoke tests.
 
-## Limits in v0.2
+## Limits in v0.3
 
-Interactive viewport rendering, volumes, hair, displacement, full Cycles node parity, HIP/Metal/Vulkan, denoising, and production-grade GPU kernels are intentionally left for later versions.
+CUDA kernels are represented by a real backend entry point and build path, but this environment cannot compile or validate CUDA until `nvcc` is installed. Viewport rendering is implemented as Blender render-engine viewport hooks with progressive session state; exact GPU viewport texture behavior must be verified inside Blender because `blender` is not on PATH here. Mesh deformation motion blur, volumes, hair, displacement, full Cycles node parity, and production denoising remain future work.
